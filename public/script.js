@@ -2,6 +2,7 @@
 let sessionToken = null;
 let currentUserId = null;
 let subordinates = [];
+let colorByEmployee = {};
 
 const API_BASE = "http://localhost:8080/api";
 const BAR_COLORS = [
@@ -165,6 +166,7 @@ async function loadSubordinates() {
 
     if (data.status === "success") {
       subordinates = data.data || [];
+      buildColorPalette();
       displaySubordinates();
       populateReportSelect();
       renderAnalytics();
@@ -266,11 +268,13 @@ function renderBarChart({ containerId, valueFn, formatter }) {
 
   container.innerHTML = "";
 
-  const values = subordinates.map((emp) => valueFn(emp));
-  const maxValue = Math.max(...values, 1);
+  const rows = subordinates
+    .map((emp) => ({ emp, value: valueFn(emp) }))
+    .sort((a, b) => b.value - a.value);
 
-  subordinates.forEach((emp, index) => {
-    const value = values[index];
+  const maxValue = Math.max(...rows.map((r) => r.value), 1);
+
+  rows.forEach(({ emp, value }, index) => {
     const percentage = Math.max((value / maxValue) * 100, 4);
 
     const row = document.createElement("div");
@@ -286,7 +290,7 @@ function renderBarChart({ containerId, valueFn, formatter }) {
     const fill = document.createElement("div");
     fill.className = "bar-fill";
     fill.style.width = `${percentage}%`;
-    fill.style.setProperty("--bar-color", getBarColor(index));
+    fill.style.setProperty("--bar-color", getBarColor(emp.id, index));
 
     track.appendChild(fill);
 
@@ -302,8 +306,24 @@ function renderBarChart({ containerId, valueFn, formatter }) {
   });
 }
 
-function getBarColor(index) {
-  return BAR_COLORS[index % BAR_COLORS.length];
+function getBarColor(empId, fallbackIndex = 0) {
+  if (colorByEmployee[empId]) return colorByEmployee[empId];
+  const color = BAR_COLORS[fallbackIndex % BAR_COLORS.length];
+  colorByEmployee[empId] = color;
+  return color;
+}
+
+function buildColorPalette() {
+  colorByEmployee = {};
+  const sorted = [...subordinates].sort((a, b) => {
+    const nameCompare = String(a.name || "").localeCompare(b.name || "");
+    if (nameCompare !== 0) return nameCompare;
+    return Number(a.id) - Number(b.id);
+  });
+
+  sorted.forEach((emp, index) => {
+    colorByEmployee[emp.id] = BAR_COLORS[index % BAR_COLORS.length];
+  });
 }
 
 async function generateReport() {
