@@ -5,6 +5,19 @@ let subordinates = [];
 
 const API_BASE = "http://localhost:8080/api";
 
+// Форматирование валюты в рублях
+function formatCurrency(value) {
+  try {
+    return new Intl.NumberFormat("ru-RU", {
+      style: "currency",
+      currency: "RUB",
+      maximumFractionDigits: 2,
+    }).format(Number(value) || 0);
+  } catch (_) {
+    return `${Number(value).toFixed(2)} ₽`;
+  }
+}
+
 // Инициализация приложения
 document.addEventListener("DOMContentLoaded", () => {
   setupEventListeners();
@@ -155,7 +168,7 @@ function displaySubordinates() {
             <h3>${emp.name}</h3>
             <p><strong>ID:</strong> ${emp.id}</p>
             <p><strong class="position">${emp.position}</strong></p>
-            <p><strong>Зарплата:</strong> $${emp.salary.toFixed(2)}</p>
+            <p><strong>Зарплата:</strong> ${formatCurrency(emp.salary)}</p>
             <p><strong>Производительность:</strong> ${emp.performance}/5.0</p>
             <p><strong>KPI:</strong> ${(emp.kpi * 100).toFixed(1)}%</p>
             <div class="efficiency">
@@ -228,7 +241,7 @@ async function generateReport() {
                     <tbody>
                         <tr>
                             <td>Зарплата</td>
-                            <td>$${emp.salary.toFixed(2)}</td>
+                          <td>${formatCurrency(emp.salary)}</td>
                         </tr>
                         <tr>
                             <td>Оценка производительности</td>
@@ -250,18 +263,26 @@ async function generateReport() {
 
                 <div class="calculation-details">
                     <div class="calculation-item">
-                        <label>Производительность (40%)</label>
-                        <div class="value">${calc.performance_weighted.toFixed(
+                        <label>KPI (в процентах)</label>
+                        <div class="value">${(calc.kpi_percent ?? 0).toFixed(
                           2
+                        )}%</div>
+                    </div>
+                    <div class="calculation-item">
+                        <label>Рейтинг (performance/5 × 100)</label>
+                        <div class="value">${(calc.rating_percent ?? 0).toFixed(
+                          2
+                        )}%</div>
+                    </div>
+                    <div class="calculation-item">
+                        <label>Делитель (2 × зарплата)</label>
+                        <div class="value">${formatCurrency(
+                          calc.salary_denominator || 0
                         )}</div>
                     </div>
                     <div class="calculation-item">
-                        <label>KPI (40%)</label>
-                        <div class="value">${calc.kpi_weighted.toFixed(2)}</div>
-                    </div>
-                    <div class="calculation-item">
-                        <label>Зарплата (20%)</label>
-                        <div class="value">${calc.salary_weighted.toFixed(
+                        <label>Индекс (сырая формула)</label>
+                        <div class="value">${(calc.index_raw ?? 0).toFixed(
                           2
                         )}</div>
                     </div>

@@ -43,15 +43,21 @@ func GetReportHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Calculate efficiency components
-	performanceWeighted := employee.Performance * 0.4
-	kpiWeighted := (employee.KPI * 100) * 0.4
-	salaryWeighted := calculateNormalizedSalary(employee.Salary) * 0.2
+	// Calculate efficiency components per new formula
+	kpiPercent := employee.KPI * 100
+	ratingPercent := (employee.Performance / 5.0) * 100
+	salaryDenominator := 2 * employee.Salary
+
+	index := 0.0
+	if salaryDenominator > 0 {
+		index = ((kpiPercent + ratingPercent) / salaryDenominator) * 100000
+	}
 
 	calculation := map[string]float64{
-		"performance_weighted": performanceWeighted,
-		"kpi_weighted":         kpiWeighted,
-		"salary_weighted":      salaryWeighted,
+		"kpi_percent":        kpiPercent,
+		"rating_percent":     ratingPercent,
+		"salary_denominator": salaryDenominator,
+		"index_raw":          index,
 	}
 
 	report := models.EfficiencyReport{
@@ -62,14 +68,4 @@ func GetReportHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	respondJSON(w, http.StatusOK, report)
-}
-
-// calculateNormalizedSalary normalizes salary to 0-100 scale
-func calculateNormalizedSalary(salary float64) float64 {
-	maxSalary := 200000.0
-	normalized := (salary / maxSalary) * 100
-	if normalized > 100 {
-		normalized = 100
-	}
-	return normalized
 }

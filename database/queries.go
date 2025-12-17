@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"math"
 	"time"
 
 	"github.com/user/hrms/models"
@@ -134,23 +135,20 @@ func UpdateEmployee(employee *models.Employee) error {
 }
 
 // CalculateEfficiency calculates the efficiency score
-// Formula: (performance * 0.4) + (kpi * 0.4) + (normalized_salary * 0.2)
+// Formula: ((KPI + (performance/5 * 100)) / (2 * salary)) * 100000
 func CalculateEfficiency(employee *models.Employee) float64 {
-	// Normalize KPI (if it's 0-1 scale)
-	kpiNormalized := employee.KPI * 100 // Convert to percentage if needed
-
-	// Normalize salary (assuming max salary is around 200000)
-	maxSalary := 200000.0
-	salaryNormalized := (employee.Salary / maxSalary) * 100
-	if salaryNormalized > 100 {
-		salaryNormalized = 100
+	if employee.Salary <= 0 {
+		return 0
 	}
 
-	// Calculate weighted score
-	score := (employee.Performance * 0.4) + (kpiNormalized * 0.4) + (salaryNormalized * 0.2)
+	kpiPercent := employee.KPI * 100
+	ratingPercent := (employee.Performance / 5.0) * 100
+	denominator := 2 * employee.Salary
 
-	// Return with 2 decimal places precision
-	return float64(int(score*100)) / 100
+	index := ((kpiPercent + ratingPercent) / denominator) * 100000
+
+	// Round to 2 decimal places
+	return math.Round(index*100) / 100
 }
 
 // CreateEmployee creates a new employee record
