@@ -13,7 +13,7 @@ import (
 func GetEmployeeByID(id int) (*models.Employee, error) {
 	query := `
 		SELECT id, name, birth_date, position, password_hash, manager_id,
-		       salary, performance, kpi, created_at, updated_at
+		       department, city, salary, performance, kpi, created_at, updated_at
 		FROM employees
 		WHERE id = $1
 	`
@@ -26,6 +26,8 @@ func GetEmployeeByID(id int) (*models.Employee, error) {
 		&employee.Position,
 		&employee.PasswordHash,
 		&employee.ManagerID,
+		&employee.Department,
+		&employee.City,
 		&employee.Salary,
 		&employee.Performance,
 		&employee.KPI,
@@ -50,7 +52,7 @@ func GetEmployeeByID(id int) (*models.Employee, error) {
 func GetAllSubordinates(managerID int) ([]models.Employee, error) {
 	query := `
 		SELECT id, name, birth_date, position, password_hash, manager_id,
-		       salary, performance, kpi, created_at, updated_at
+		       department, city, salary, performance, kpi, created_at, updated_at
 		FROM employees
 		WHERE manager_id = $1
 		ORDER BY name ASC
@@ -73,6 +75,8 @@ func GetAllSubordinates(managerID int) ([]models.Employee, error) {
 			&employee.Position,
 			&employee.PasswordHash,
 			&employee.ManagerID,
+			&employee.Department,
+			&employee.City,
 			&employee.Salary,
 			&employee.Performance,
 			&employee.KPI,
@@ -105,13 +109,16 @@ func VerifyPassword(storedHash, password string) bool {
 func UpdateEmployee(employee *models.Employee) error {
 	query := `
 		UPDATE employees
-		SET name = $1, position = $2, salary = $3, performance = $4, kpi = $5, updated_at = $6
-		WHERE id = $7
+		SET name = $1, position = $2, department = $3, city = $4, salary = $5, 
+		    performance = $6, kpi = $7, updated_at = $8
+		WHERE id = $9
 	`
 
 	_, err := db.ExecContext(context.Background(), query,
 		employee.Name,
 		employee.Position,
+		employee.Department,
+		employee.City,
 		employee.Salary,
 		employee.Performance,
 		employee.KPI,
@@ -150,8 +157,8 @@ func CalculateEfficiency(employee *models.Employee) float64 {
 func CreateEmployee(employee *models.Employee) error {
 	query := `
 		INSERT INTO employees (name, birth_date, position, password_hash, manager_id, 
-		                       salary, performance, kpi, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		                       department, city, salary, performance, kpi, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
 		RETURNING id
 	`
 
@@ -162,6 +169,8 @@ func CreateEmployee(employee *models.Employee) error {
 		employee.Position,
 		employee.PasswordHash,
 		employee.ManagerID,
+		employee.Department,
+		employee.City,
 		employee.Salary,
 		employee.Performance,
 		employee.KPI,

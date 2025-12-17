@@ -10,6 +10,8 @@ type Employee struct {
 	Position        string     `json:"position"`
 	PasswordHash    string     `json:"-"` // Never expose password hash
 	ManagerID       *int       `json:"manager_id"`
+	Department      string     `json:"department"`
+	City            string     `json:"city"`
 	Salary          float64    `json:"salary"`
 	Performance     float64    `json:"performance"` // 0.0 - 5.0
 	KPI             float64    `json:"kpi"`         // 0.0 - 1.0

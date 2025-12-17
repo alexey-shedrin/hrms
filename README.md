@@ -137,18 +137,60 @@ go build -o hrms.exe
 
 Можно использовать эти данные для проверки системы:
 
-| Employee ID | Имя            | Пароль            | Должность        |
-| ----------- | -------------- | ----------------- | ---------------- |
-| 1           | John Smith     | ceo_password_123  | CEO              |
-| 2           | Alice Johnson  | hr_password_123   | Head of HR       |
-| 3           | Bob Williams   | it_password_123   | Head of IT       |
-| 4           | Carol Davis    | hr_specialist_123 | HR Specialist    |
-| 5           | David Brown    | recruiter_123     | Recruiter        |
-| 6           | Emma Wilson    | dev_senior_123    | Senior Developer |
-| 7           | Frank Miller   | dev_junior_123    | Junior Developer |
-| 8           | Grace Lee      | devops_123        | DevOps Engineer  |
-| 9           | Henry Martinez | consultant_123    | Consultant       |
-| 10          | Iris Taylor    | analyst_123       | Analyst          |
+### Руководители верхнего уровня
+
+| ID  | ФИО                        | Пароль          | Должность                | Департамент  | Город           |
+| --- | -------------------------- | --------------- | ------------------------ | ------------ | --------------- |
+| 1   | Иванов Иван Иванович       | ceo_pass_123    | Генеральный директор     | Управление   | Санкт-Петербург |
+| 2   | Петрова Мария Сергеевна    | hr_dir_pass     | Директор по персоналу    | HR           | Санкт-Петербург |
+| 3   | Сидоров Петр Алексеевич    | it_dir_pass     | Директор IT              | IT           | Санкт-Петербург |
+| 4   | Козлова Анна Дмитриевна    | prod_dir_pass   | Директор по производству | Производство | Санкт-Петербург |
+| 5   | Морозов Алексей Викторович | fin_dir_pass    | Финансовый директор      | Финансы      | Санкт-Петербург |
+| 6   | Гаврилов Степан Валерьевич | mining_dir_pass | Директор по добыче       | Добыча       | Воркута         |
+
+### Начальники отделов
+
+| ID  | ФИО                           | Пароль                 | Должность                               | Департамент  | Город           |
+| --- | ----------------------------- | ---------------------- | --------------------------------------- | ------------ | --------------- |
+| 7   | Соколова Елена Павловна       | hr_head_pass           | Начальник отдела кадров                 | HR           | Санкт-Петербург |
+| 8   | Лебедев Дмитрий Игоревич      | recruit_head_pass      | Начальник отдела подбора                | HR           | Санкт-Петербург |
+| 9   | Новиков Сергей Андреевич      | dev_head_pass          | Начальник отдела разработки             | IT           | Санкт-Петербург |
+| 10  | Павлова Ольга Николаевна      | infra_head_pass        | Начальник отдела инфраструктуры         | IT           | Санкт-Петербург |
+| 11  | Волков Андрей Михайлович      | workshop1_pass         | Начальник цеха №1                       | Производство | Череповец       |
+| 12  | Зайцев Игорь Владимирович     | workshop2_pass         | Начальник цеха №2                       | Производство | Череповец       |
+| 13  | Михайлова Татьяна Олеговна    | quality_pass           | Начальник отдела качества               | Производство | Череповец       |
+| 14  | Федорова Наталья Ивановна     | accountant_pass        | Главный бухгалтер                       | Финансы      | Санкт-Петербург |
+| 15  | Попов Владимир Константинович | planning_pass          | Начальник планово-экономического отдела | Финансы      | Санкт-Петербург |
+| 16  | Емельянов Артем Сергеевич     | mine_site_head_pass    | Начальник горного участка               | Добыча       | Воркута         |
+| 17  | Тарасова Ирина Викторовна     | mining_shift_head_pass | Начальник смены добычи                  | Добыча       | Воркута         |
+
+### Примеры сотрудников разных уровней
+
+| ID  | ФИО                              | Пароль            | Должность            | Департамент  | Город           |
+| --- | -------------------------------- | ----------------- | -------------------- | ------------ | --------------- |
+| 18  | Кузнецова Анастасия Владимировна | hr_spec1_pass     | HR-специалист        | HR           | Санкт-Петербург |
+| 22  | Смирнов Артем Андреевич          | dev_lead_pass     | Ведущий разработчик  | IT           | Санкт-Петербург |
+| 28  | Семенов Виктор Петрович          | master1_pass      | Мастер смены         | Производство | Череповец       |
+| 33  | Медведев Сергей Юрьевич          | master2_pass      | Мастер смены         | Производство | Череповец       |
+| 37  | Макарова Юлия Андреевна          | quality_eng1_pass | Инженер по качеству  | Производство | Череповец       |
+| 39  | Логинов Михаил Андреевич         | mining_lead1_pass | Бригадир проходчиков | Добыча       | Воркута         |
+| 43  | Шестакова Ольга Дмитриевна       | dispatcher_pass   | Диспетчер смены      | Добыча       | Воркута         |
+| 45  | Дорохова Анна Сергеевна          | lab_tech_pass     | Лаборант по пробам   | Добыча       | Воркута         |
+| 46  | Ковалева Светлана Петровна       | accountant1_pass  | Бухгалтер            | Финансы      | Санкт-Петербург |
+| 48  | Чернова Марина Владимировна      | economist1_pass   | Экономист            | Финансы      | Санкт-Петербург |
+
+**Всего создано 49 сотрудников** с 4-уровневой иерархией:
+
+- Уровень 1: Генеральный директор
+- Уровень 2: Директора департаментов (5 человек)
+- Уровень 3: Начальники отделов и цехов (11 человек)
+- Уровень 4: Специалисты и рабочие (32 человека)
+
+**Представлены города:**
+
+- **Санкт-Петербург** — офисные должности (управление, HR, IT, финансы)
+- **Череповец** — производственные цеха и качество
+- **Воркута** — добыча
 
 ## Фронтенд
 
@@ -181,10 +223,15 @@ go get golang.org/x/crypto/bcrypt     # Хеширование паролей
 ### Тестирование API через curl
 
 ```bash
-# Логин
+# Логин под CEO
 curl -X POST http://localhost:8080/api/login \
   -H "Content-Type: application/json" \
-  -d '{"employee_id": 1, "password": "ceo_password_123"}'
+  -d '{"employee_id": 1, "password": "ceo_pass_123"}'
+
+# Логин под директора IT
+curl -X POST http://localhost:8080/api/login \
+  -H "Content-Type: application/json" \
+  -d '{"employee_id": 3, "password": "it_dir_pass"}'
 
 # Подчиненные (TOKEN заменить на реальный токен)
 curl -X GET http://localhost:8080/api/subordinates \
@@ -211,6 +258,16 @@ curl -X GET http://localhost:8080/api/report/2 \
 ### Проблемы с CORS в браузере
 
 - В dev-режиме CORS открыт для всех; в продакшене настройте корректно
+
+### Дубли сотрудников после первого запуска
+
+- Проблема исправлена в миграции `003_cleanup_duplicates.sql`. Запустите приложение ещё раз, чтобы применить миграции, или выполните SQL вручную:
+
+```bash
+psql -U hrms_user -h localhost -d hrms_db -f migrations\\003_cleanup_duplicates.sql
+```
+
+- Альтернатива: пересоздать базу и снова применить миграции `001` и `002` (на свежей базе дубликатов не будет).
 
 ## Планы по улучшению
 
@@ -384,18 +441,60 @@ Open http://localhost:8080 in your browser to access the HRMS system.
 
 You can use these accounts to test the system:
 
-| Employee ID | Name           | Password          | Position         |
-| ----------- | -------------- | ----------------- | ---------------- |
-| 1           | John Smith     | ceo_password_123  | CEO              |
-| 2           | Alice Johnson  | hr_password_123   | Head of HR       |
-| 3           | Bob Williams   | it_password_123   | Head of IT       |
-| 4           | Carol Davis    | hr_specialist_123 | HR Specialist    |
-| 5           | David Brown    | recruiter_123     | Recruiter        |
-| 6           | Emma Wilson    | dev_senior_123    | Senior Developer |
-| 7           | Frank Miller   | dev_junior_123    | Junior Developer |
-| 8           | Grace Lee      | devops_123        | DevOps Engineer  |
-| 9           | Henry Martinez | consultant_123    | Consultant       |
-| 10          | Iris Taylor    | analyst_123       | Analyst          |
+### Top-Level Management
+
+| ID  | Name                       | Password        | Position                 | Department   | City            |
+| --- | -------------------------- | --------------- | ------------------------ | ------------ | --------------- |
+| 1   | Иванов Иван Иванович       | ceo_pass_123    | Генеральный директор     | Управление   | Санкт-Петербург |
+| 2   | Петрова Мария Сергеевна    | hr_dir_pass     | Директор по персоналу    | HR           | Санкт-Петербург |
+| 3   | Сидоров Петр Алексеевич    | it_dir_pass     | Директор IT              | IT           | Санкт-Петербург |
+| 4   | Козлова Анна Дмитриевна    | prod_dir_pass   | Директор по производству | Производство | Санкт-Петербург |
+| 5   | Морозов Алексей Викторович | fin_dir_pass    | Финансовый директор      | Финансы      | Санкт-Петербург |
+| 6   | Гаврилов Степан Валерьевич | mining_dir_pass | Директор по добыче       | Добыча       | Воркута         |
+
+### Department Heads
+
+| ID  | Name                          | Password               | Position                                | Department   | City            |
+| --- | ----------------------------- | ---------------------- | --------------------------------------- | ------------ | --------------- |
+| 7   | Соколова Елена Павловна       | hr_head_pass           | Начальник отдела кадров                 | HR           | Санкт-Петербург |
+| 8   | Лебедев Дмитрий Игоревич      | recruit_head_pass      | Начальник отдела подбора                | HR           | Санкт-Петербург |
+| 9   | Новиков Сергей Андреевич      | dev_head_pass          | Начальник отдела разработки             | IT           | Санкт-Петербург |
+| 10  | Павлова Ольга Николаевна      | infra_head_pass        | Начальник отдела инфраструктуры         | IT           | Санкт-Петербург |
+| 11  | Волков Андрей Михайлович      | workshop1_pass         | Начальник цеха №1                       | Производство | Череповец       |
+| 12  | Зайцев Игорь Владимирович     | workshop2_pass         | Начальник цеха №2                       | Производство | Череповец       |
+| 13  | Михайлова Татьяна Олеговна    | quality_pass           | Начальник отдела качества               | Производство | Череповец       |
+| 14  | Федорова Наталья Ивановна     | accountant_pass        | Главный бухгалтер                       | Финансы      | Санкт-Петербург |
+| 15  | Попов Владимир Константинович | planning_pass          | Начальник планово-экономического отдела | Финансы      | Санкт-Петербург |
+| 16  | Емельянов Артем Сергеевич     | mine_site_head_pass    | Начальник горного участка               | Добыча       | Воркута         |
+| 17  | Тарасова Ирина Викторовна     | mining_shift_head_pass | Начальник смены добычи                  | Добыча       | Воркута         |
+
+### Sample Employees at Various Levels
+
+| ID  | Name                             | Password          | Position             | Department   | City            |
+| --- | -------------------------------- | ----------------- | -------------------- | ------------ | --------------- |
+| 18  | Кузнецова Анастасия Владимировна | hr_spec1_pass     | HR-специалист        | HR           | Санкт-Петербург |
+| 22  | Смирнов Артем Андреевич          | dev_lead_pass     | Ведущий разработчик  | IT           | Санкт-Петербург |
+| 28  | Семенов Виктор Петрович          | master1_pass      | Мастер смены         | Производство | Череповец       |
+| 33  | Медведев Сергей Юрьевич          | master2_pass      | Мастер смены         | Производство | Череповец       |
+| 37  | Макарова Юлия Андреевна          | quality_eng1_pass | Инженер по качеству  | Производство | Череповец       |
+| 39  | Логинов Михаил Андреевич         | mining_lead1_pass | Бригадир проходчиков | Добыча       | Воркута         |
+| 43  | Шестакова Ольга Дмитриевна       | dispatcher_pass   | Диспетчер смены      | Добыча       | Воркута         |
+| 45  | Дорохова Анна Сергеевна          | lab_tech_pass     | Лаборант по пробам   | Добыча       | Воркута         |
+| 46  | Ковалева Светлана Петровна       | accountant1_pass  | Бухгалтер            | Финансы      | Санкт-Петербург |
+| 48  | Чернова Марина Владимировна      | economist1_pass   | Экономист            | Финансы      | Санкт-Петербург |
+
+**Total: 49 employees** with 4-level hierarchy:
+
+- Level 1: CEO
+- Level 2: Department Directors (5 people)
+- Level 3: Department Heads and Workshop Managers (11 people)
+- Level 4: Specialists and Workers (32 people)
+
+**Cities represented:**
+
+- **Saint Petersburg** — Office positions (management, HR, IT, finance)
+- **Cherepovets** — Production workshops and quality
+- **Vorkuta** — Mining
 
 ## Frontend
 
@@ -428,10 +527,15 @@ go get golang.org/x/crypto/bcrypt     # Password hashing
 ### Testing the API with curl
 
 ```bash
-# Login
+# Login as CEO
 curl -X POST http://localhost:8080/api/login \
   -H "Content-Type: application/json" \
-  -d '{"employee_id": 1, "password": "ceo_password_123"}'
+  -d '{"employee_id": 1, "password": "ceo_pass_123"}'
+
+# Login as IT Director
+curl -X POST http://localhost:8080/api/login \
+  -H "Content-Type: application/json" \
+  -d '{"employee_id": 3, "password": "it_dir_pass"}'
 
 # Get subordinates (replace TOKEN with actual session token)
 curl -X GET http://localhost:8080/api/subordinates \
@@ -459,6 +563,16 @@ curl -X GET http://localhost:8080/api/report/2 \
 
 - The application has CORS enabled for all origins (development)
 - In production, configure CORS properly
+
+### Duplicate employees on first run
+
+- Fixed via migration `003_cleanup_duplicates.sql`. Re-run the app to apply migrations, or run it manually:
+
+```bash
+psql -U hrms_user -h localhost -d hrms_db -f migrations\\003_cleanup_duplicates.sql
+```
+
+- Alternatively, recreate the database and re-apply migrations `001` and `002` (fresh DB won't duplicate data).
 
 ## Future Enhancements
 
