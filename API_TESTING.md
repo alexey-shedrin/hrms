@@ -350,11 +350,7 @@ wrk -t4 -c100 -d30s http://localhost:8080/api/subordinates
 - Корректное хеширование паролей (bcrypt)
 - JWT с истечением срока действия
 - Валидация входных данных
-- Настроенный CORS# HRMS API Testing Guide
-
-## Prerequisites
-
-- HRMS application is running on `http://localhost:8080`
+- Настроенный CORS
 - PostgreSQL database is set up and seeded with test data
 - curl or Postman for API testing
 

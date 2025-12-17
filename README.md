@@ -302,15 +302,7 @@ psql -U hrms_user -h localhost -d hrms_db -f migrations\\003_cleanup_duplicates.
 
 ## Лицензия
 
-MIT# HRMS System - Setup and Running Guide
-
-## Prerequisites
-
-- Go 1.21 or higher
-- PostgreSQL 12 or higher
-- Git
-
-## Project Structure
+MIT
 
 ```
 HRMS/
