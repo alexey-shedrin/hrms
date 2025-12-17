@@ -39,6 +39,7 @@
             <button class="tab-btn active" data-tab="subordinates">
               Подчиненные
             </button>
+            <button class="tab-btn" data-tab="analytics">Аналитика</button>
             <button class="tab-btn" data-tab="report">
               Отчет об эффективности
             </button>
@@ -49,6 +50,51 @@
             <h2>Мои подчиненные</h2>
             <div id="subordinates-list" class="employee-list">
               <div class="loading">Загрузка подчиненных...</div>
+            </div>
+          </div>
+
+          <!-- Вкладка аналитика -->
+          <div id="analytics-tab" class="tab-content">
+            <h2>Аналитика</h2>
+            <p class="analytics-hint">
+              Сравнение всех сотрудников по ключевым метрикам. Наведите на
+              столбцы, чтобы видеть значения.
+            </p>
+            <div id="analytics-empty" class="loading" style="display: none">
+              Нет данных для визуализации
+            </div>
+            <div id="analytics-grid" class="analytics-grid">
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3>Зарплата</h3>
+                  <span class="chart-caption">Сравнение окладов</span>
+                </div>
+                <div id="salary-chart" class="bar-chart"></div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3>Производительность</h3>
+                  <span class="chart-caption">Оценка 1–5</span>
+                </div>
+                <div id="performance-chart" class="bar-chart"></div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3>KPI</h3>
+                  <span class="chart-caption">Доля выполнения</span>
+                </div>
+                <div id="kpi-chart" class="bar-chart"></div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3>Эффективность</h3>
+                  <span class="chart-caption">Итоговый рейтинг</span>
+                </div>
+                <div id="efficiency-chart" class="bar-chart"></div>
+              </div>
             </div>
           </div>
 

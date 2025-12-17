@@ -4,6 +4,15 @@ let currentUserId = null;
 let subordinates = [];
 
 const API_BASE = "http://localhost:8080/api";
+const BAR_COLORS = [
+  "#667eea",
+  "#ff7b72",
+  "#f2c94c",
+  "#6fcf97",
+  "#56ccf2",
+  "#bb6bd9",
+  "#2d9cdb",
+];
 
 // Форматирование валюты в рублях
 function formatCurrency(value) {
@@ -33,7 +42,9 @@ function setupEventListeners() {
 
   // Кнопки вкладок
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", (e) => switchTab(e.target.dataset.tab));
+    btn.addEventListener("click", (e) =>
+      switchTab(e.currentTarget.dataset.tab, e.currentTarget)
+    );
   });
 
   // Генерация отчета
@@ -130,8 +141,17 @@ function switchTab(tabName) {
   });
 
   // Показать выбранную вкладку
-  document.getElementById(`${tabName}-tab`).classList.add("active");
-  event.target.classList.add("active");
+  const targetTab = document.getElementById(`${tabName}-tab`);
+  if (targetTab) {
+    targetTab.classList.add("active");
+  }
+
+  const targetButton =
+    document.querySelector(`.tab-btn[data-tab="${tabName}"]`) || null;
+
+  if (targetButton) {
+    targetButton.classList.add("active");
+  }
 }
 
 async function loadSubordinates() {
@@ -147,6 +167,7 @@ async function loadSubordinates() {
       subordinates = data.data || [];
       displaySubordinates();
       populateReportSelect();
+      renderAnalytics();
     }
   } catch (error) {
     console.error("Ошибка загрузки подчиненных:", error);
@@ -196,6 +217,93 @@ function viewEmployeeReport(employeeId) {
   document.getElementById("report-employee-id").value = employeeId;
   switchTab("report");
   generateReport();
+}
+
+function renderAnalytics() {
+  const emptyState = document.getElementById("analytics-empty");
+  const grid = document.getElementById("analytics-grid");
+
+  if (!emptyState || !grid) return;
+
+  if (!subordinates || subordinates.length === 0) {
+    emptyState.style.display = "block";
+    grid.style.display = "none";
+    return;
+  }
+
+  emptyState.style.display = "none";
+  grid.style.display = "grid";
+
+  const metrics = [
+    {
+      containerId: "salary-chart",
+      valueFn: (emp) => Number(emp.salary) || 0,
+      formatter: formatCurrency,
+    },
+    {
+      containerId: "performance-chart",
+      valueFn: (emp) => Number(emp.performance) || 0,
+      formatter: (value) => `${value.toFixed(1)}/5`,
+    },
+    {
+      containerId: "kpi-chart",
+      valueFn: (emp) => (Number(emp.kpi) || 0) * 100,
+      formatter: (value) => `${value.toFixed(1)}%`,
+    },
+    {
+      containerId: "efficiency-chart",
+      valueFn: (emp) => Number(emp.efficiency_score) || 0,
+      formatter: (value) => value.toFixed(2),
+    },
+  ];
+
+  metrics.forEach((metric) => renderBarChart(metric));
+}
+
+function renderBarChart({ containerId, valueFn, formatter }) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const values = subordinates.map((emp) => valueFn(emp));
+  const maxValue = Math.max(...values, 1);
+
+  subordinates.forEach((emp, index) => {
+    const value = values[index];
+    const percentage = Math.max((value / maxValue) * 100, 4);
+
+    const row = document.createElement("div");
+    row.className = "bar-row";
+
+    const label = document.createElement("div");
+    label.className = "bar-label";
+    label.textContent = emp.name;
+
+    const track = document.createElement("div");
+    track.className = "bar-track";
+
+    const fill = document.createElement("div");
+    fill.className = "bar-fill";
+    fill.style.width = `${percentage}%`;
+    fill.style.setProperty("--bar-color", getBarColor(index));
+
+    track.appendChild(fill);
+
+    const valueEl = document.createElement("div");
+    valueEl.className = "bar-value";
+    valueEl.textContent = formatter ? formatter(value) : value;
+
+    row.appendChild(label);
+    row.appendChild(track);
+    row.appendChild(valueEl);
+
+    container.appendChild(row);
+  });
+}
+
+function getBarColor(index) {
+  return BAR_COLORS[index % BAR_COLORS.length];
 }
 
 async function generateReport() {
