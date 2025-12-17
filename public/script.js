@@ -51,7 +51,12 @@ function setupEventListeners() {
   // Генерация отчета
   document
     .getElementById("generate-report-btn")
-    .addEventListener("click", generateReport);
+    .addEventListener("click", downloadReport);
+
+  // Изменение выбора сотрудника
+  document
+    .getElementById("report-employee-id")
+    .addEventListener("change", loadEmployeeReport);
 }
 
 function checkAuth() {
@@ -218,7 +223,7 @@ function populateReportSelect() {
 function viewEmployeeReport(employeeId) {
   document.getElementById("report-employee-id").value = employeeId;
   switchTab("report");
-  generateReport();
+  loadEmployeeReport();
 }
 
 function renderAnalytics() {
@@ -326,7 +331,8 @@ function buildColorPalette() {
   });
 }
 
-async function generateReport() {
+// Загрузка данных сотрудника при выборе
+async function loadEmployeeReport() {
   const employeeId = document.getElementById("report-employee-id").value;
   const errorDiv = document.getElementById("report-error");
   const container = document.getElementById("report-container");
@@ -335,8 +341,7 @@ async function generateReport() {
   errorDiv.classList.remove("show");
 
   if (!employeeId) {
-    errorDiv.textContent = "Пожалуйста, выберите сотрудника";
-    errorDiv.classList.add("show");
+    container.style.display = "none";
     return;
   }
 
@@ -419,6 +424,91 @@ async function generateReport() {
 
       container.style.display = "block";
     } else {
+      errorDiv.textContent = data.message || "Ошибка при загрузке данных";
+      errorDiv.classList.add("show");
+    }
+  } catch (error) {
+    errorDiv.textContent =
+      "Ошибка подключения. Пожалуйста, попробуйте еще раз.";
+    errorDiv.classList.add("show");
+    console.error("Ошибка загрузки отчета:", error);
+  }
+}
+
+// Скачивание отчета в файл
+async function downloadReport() {
+  const employeeId = document.getElementById("report-employee-id").value;
+  const errorDiv = document.getElementById("report-error");
+
+  errorDiv.classList.remove("show");
+
+  if (!employeeId) {
+    errorDiv.textContent = "Пожалуйста, выберите сотрудника";
+    errorDiv.classList.add("show");
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE}/report/${employeeId}`, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${sessionToken}` },
+    });
+
+    const data = await response.json();
+
+    if (data.status === "success") {
+      const emp = data.employee;
+      const calc = data.calculation;
+
+      // Формируем текстовый отчет
+      const reportText = `ОТЧЕТ ОБ ЭФФЕКТИВНОСТИ СОТРУДНИКА
+========================================
+
+Сотрудник: ${emp.name}
+Должность: ${emp.position}
+ID: ${emp.id}
+Дата создания: ${new Date().toLocaleString("ru-RU")}
+
+========================================
+ПОКАЗАТЕЛИ
+========================================
+
+Зарплата: ${formatCurrency(emp.salary)}
+Оценка производительности: ${emp.performance}/5.0
+KPI индекс: ${(emp.kpi * 100).toFixed(1)}%
+
+========================================
+ОБЩИЙ РЕЙТИНГ ЭФФЕКТИВНОСТИ
+========================================
+
+${data.efficiency_score.toFixed(2)}
+
+========================================
+ДЕТАЛИ РАСЧЕТА
+========================================
+
+KPI (в процентах): ${(calc.kpi_percent ?? 0).toFixed(2)}%
+Рейтинг (performance/5 × 100): ${(calc.rating_percent ?? 0).toFixed(2)}%
+Делитель (2 × зарплата): ${formatCurrency(calc.salary_denominator || 0)}
+Индекс (сырая формула): ${(calc.index_raw ?? 0).toFixed(2)}
+
+========================================
+Конец отчета
+`;
+
+      // Создаем и скачиваем файл
+      const blob = new Blob([reportText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `отчет_${emp.name.replace(/\s+/g, "_")}_${emp.id}_${
+        new Date().toISOString().split("T")[0]
+      }.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else {
       errorDiv.textContent = data.message || "Ошибка при создании отчета";
       errorDiv.classList.add("show");
     }
@@ -426,6 +516,6 @@ async function generateReport() {
     errorDiv.textContent =
       "Ошибка подключения. Пожалуйста, попробуйте еще раз.";
     errorDiv.classList.add("show");
-    console.error("Ошибка отчета:", error);
+    console.error("Ошибка скачивания отчета:", error);
   }
 }
