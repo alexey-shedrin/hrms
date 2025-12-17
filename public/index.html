@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HRMS - Система управления персоналом</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Страница входа -->
+      <div id="login-page" class="page active">
+        <div class="login-container">
+          <h1>HRMS Система</h1>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="employee-id">ID сотрудника:</label>
+              <input type="number" id="employee-id" required />
+            </div>
+            <div class="form-group">
+              <label for="password">Пароль:</label>
+              <input type="password" id="password" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Вход</button>
+            <div id="login-error" class="error-message"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Главная панель -->
+      <div id="dashboard-page" class="page">
+        <div class="container">
+          <header>
+            <h1>Добро пожаловать, <span id="user-name"></span></h1>
+            <button id="logout-btn" class="btn btn-secondary">Выход</button>
+          </header>
+
+          <nav class="tabs">
+            <button class="tab-btn active" data-tab="subordinates">
+              Подчиненные
+            </button>
+            <button class="tab-btn" data-tab="report">
+              Отчет об эффективности
+            </button>
+          </nav>
+
+          <!-- Вкладка подчиненные -->
+          <div id="subordinates-tab" class="tab-content active">
+            <h2>Мои подчиненные</h2>
+            <div id="subordinates-list" class="employee-list">
+              <div class="loading">Загрузка подчиненных...</div>
+            </div>
+          </div>
+
+          <!-- Вкладка отчет -->
+          <div id="report-tab" class="tab-content">
+            <h2>Отчет об эффективности</h2>
+            <div class="form-group">
+              <label for="report-employee-id">Выберите сотрудника:</label>
+              <select id="report-employee-id">
+                <option value="">-- Выберите сотрудника --</option>
+              </select>
+              <button id="generate-report-btn" class="btn btn-primary">
+                Создать отчет
+              </button>
+            </div>
+            <div id="report-container" style="display: none">
+              <div id="report-content"></div>
+            </div>
+            <div id="report-error" class="error-message"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
